@@ -23,11 +23,16 @@ def rahasia(nama, bawaan=None):
         return st.secrets[nama]
     except (KeyError, FileNotFoundError):
         return bawaan
+# Penanda lingkungan
+lingkungan = rahasia("LINGKUNGAN")
 
+if lingkungan == "server":
+    st.info("MODE SERVER")
+else:
+    st.info("MODE LOKAL")
 
 def rupiah(angka):
     return "Rp " + f"{angka:,.0f}".replace(",", ".")
-
 
 def siapkan(df):
     df["tanggal"] = pd.to_datetime(df["tanggal"])
