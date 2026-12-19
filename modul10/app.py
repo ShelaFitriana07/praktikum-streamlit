@@ -122,10 +122,12 @@ with kanan:
 
 st.subheader("Data Terfilter")
 st.dataframe(hasil, hide_index=True)
-st.download_button(
-    "Unduh data terfilter (CSV)",
-    data=hasil.to_csv(index=False).encode("utf-8"),
-    file_name="penjualan_terfilter.csv",
-    mime="text/csv",
-)
 
+if peran == "admin":
+    st.download_button(
+        "Unduh data terfilter (CSV)",
+        data=hasil.to_csv(index=False).encode("utf-8"),
+        file_name="penjualan_terfilter.csv",
+        mime="text/csv",
+    )
+)
