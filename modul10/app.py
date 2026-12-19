@@ -41,13 +41,25 @@ def muat_bawaan(path):
 
 
 # 2. Kode akses (opsional): aktif hanya bila KODE_AKSES ada di secrets
-kode_benar = rahasia("KODE_AKSES")
-if kode_benar:
+# 2. Kode akses bertingkat
+kode_admin = rahasia("kode_akses", {}).get("admin")
+kode_tamu = rahasia("kode_akses", {}).get("tamu")
+
+peran = None
+
+if kode_admin or kode_tamu:
     kode = st.sidebar.text_input("Kode akses", type="password")
-    if kode != kode_benar:
+
+    if kode == kode_admin:
+        peran = "admin"
+    elif kode == kode_tamu:
+        peran = "tamu"
+    else:
         st.title("Dasbor Penjualan")
         st.info("Masukkan kode akses pada sidebar untuk membuka dasbor.")
         st.stop()
+else:
+    peran = "admin"
 
 # 3. Sumber data: berkas bawaan atau unggahan pengguna
 st.sidebar.header("Pengaturan")
